@@ -6,7 +6,7 @@ import {
     ChartNoAxesCombined,
     ShieldCheck
 } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/Authcontext";
 import Navbar from "../components/Navbar";
 
 const Home = () => {
