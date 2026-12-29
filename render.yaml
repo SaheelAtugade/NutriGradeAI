@@ -27,7 +27,6 @@ services:
         fromService:
           type: web
           name: nutrigrade-ml
-          property: host
           envVarKey: RENDER_EXTERNAL_URL
 
   - type: web
