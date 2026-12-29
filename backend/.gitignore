@@ -1,0 +1,7 @@
+.env
+node_modules/
+ML-Api/venv/
+ML-Api/__pycache__/
+ML-Api/**/*.pyc
+uploads/*
+!uploads/.gitkeep

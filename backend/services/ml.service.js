@@ -1,10 +1,12 @@
 
 const axios = require("axios");
 
+const mlApiUrl = process.env.ML_API_URL || "http://127.0.0.1:5001";
+
 const predictGrade = async (nutritionFeatures) => {
     try {
         const response = await axios.post(
-            "http://127.0.0.1:5001/predict",
+            `${mlApiUrl.replace(/\/$/, "")}/predict`,
             nutritionFeatures,
             {
                 timeout: 15000,

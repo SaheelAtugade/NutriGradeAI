@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: nutrigrade-ml
+    runtime: python
+    plan: free
+    rootDir: backend/ML-Api
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120
+    healthCheckPath: /
+
+  - type: web
+    name: nutrigrade-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ML_API_URL
+        fromService:
+          type: web
+          name: nutrigrade-ml
+          property: host
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: nutrigrade-frontend
+    runtime: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
